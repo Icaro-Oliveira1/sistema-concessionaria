@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Detalhes do Estoque{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <h2>Detalhes do Item de Estoque</h2>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">{{ item.marca }} {{ item.modelo }}</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <th>ID do Estoque:</th>
+                                    <td>{{ item.id }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Marca:</th>
+                                    <td><strong>{{ item.marca }}</strong></td>
+                                </tr>
+                                <tr>
+                                    <th>Modelo:</th>
+                                    <td><strong>{{ item.modelo }}</strong></td>
+                                </tr>
+                                <tr>
+                                    <th>Quantidade Disponível:</th>
+                                    <td>
+                                        <span class="badge {{ 'bg-danger' if item.quantidade < 5 else 'bg-success' }} fs-6">
+                                            {{ item.quantidade }} unidades
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Preço de Referência:</th>
+                                    <td><strong>R$ {{ "%.2f"|format(item.preco_referencia) }}</strong></td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Status do Estoque</h6>
+                            {% if item.quantidade == 0 %}
+                                <div class="alert alert-danger">
+                                    <i class="bi bi-exclamation-triangle"></i>
+                                    <strong>Sem Estoque!</strong><br>
+                                    Este modelo não possui unidades disponíveis.
+                                </div>
+                            {% elif item.quantidade < 5 %}
+                                <div class="alert alert-warning">
+                                    <i class="bi bi-exclamation-triangle"></i>
+                                    <strong>Baixo Estoque!</strong><br>
+                                    Considere repor este item em breve.
+                                </div>
+                            {% else %}
+                                <div class="alert alert-success">
+                                    <i class="bi bi-check-circle"></i>
+                                    <strong>Estoque Adequado</strong><br>
+                                    Item disponível para venda.
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('estoque.listar_estoque') }}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Voltar ao Estoque
+                        </a>
+                        <div>
+                            <a href="{{ url_for('estoque.ajustar_estoque', estoque_id=item.id) }}" 
+                               class="btn btn-warning">
+                                <i class="bi bi-gear"></i> Ajustar Quantidade
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

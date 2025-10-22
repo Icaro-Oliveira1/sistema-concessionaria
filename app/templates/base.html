@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Concessionária{% endblock %}</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; margin: 0; background-color: #f8f9fa; }
+        .navbar { background-color: #343a40; padding: 1em; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .navbar a { color: white; text-decoration: none; font-weight: bold; margin-right: 1.5em; font-size: 16px; }
+        .navbar a:hover { color: #0d6efd; }
+        .content { margin: 2em; }
+        .alert { padding: 10px; border-radius: 5px; margin: 1em 2em 0 2em; }
+        .alert-success { background-color: #d4edda; color: #155724; }
+        .alert-danger { background-color: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="{{ url_for('api.listar_veiculos_html') }}">Gerenciar Estoque</a>
+        <a href="{{ url_for('clientes.listar_clientes_html') }}">Gerenciar Clientes</a>
+        <a href="{{ url_for('vendedores.listar_vendedores_html') }}">Gerenciar Vendedores</a>
+        <a href="{{ url_for('pedidos.nova_venda_form') }}" style="color: #ffc107;">Registrar Venda</a>
+        <a href="{{ url_for('pedidos.relatorio_vendas_vendedor') }}">Relatório de Vendas</a>
+    </nav>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div>
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}" role="alert">
+            {{ message }}
+          </div>
+        {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="content">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

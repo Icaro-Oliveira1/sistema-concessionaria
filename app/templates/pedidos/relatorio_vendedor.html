@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Relatório de Vendas por Vendedor{% endblock %}
+{% block content %}
+<style>
+    .container { max-width: 900px; margin: auto; background: white; padding: 2em; border-radius: 8px; }
+    .filter-form { display: flex; gap: 15px; align-items: center; margin-bottom: 2em; padding: 1em; background: #f8f9fa; border-radius: 5px; }
+    select, input { padding: 8px; }
+    button { padding: 8px 15px; background-color: #0d6efd; color: white; border: none; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #dee2e6; padding: 12px; }
+    thead { background-color: #e9ecef; }
+</style>
+<div class="container">
+    <h1>Relatório Mensal de Vendas por Vendedor</h1>
+
+    <form method="GET" class="filter-form">
+        <label for="mes">Mês:</label>
+        <select id="mes" name="mes" required>
+            {% for m in meses %}
+            <option value="{{ m.val }}" {% if m.val == mes_selecionado %}selected{% endif %}>{{ m.nome }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="ano">Ano:</label>
+        <select id="ano" name="ano" required>
+            {% for a in anos %}
+            <option value="{{ a }}" {% if a == ano_selecionado %}selected{% endif %}>{{ a }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Gerar Relatório</button>
+    </form>
+
+    {% if erro %}
+        <p style="color: red;">{{ erro }}</p>
+    {% elif relatorio is not none %}
+        {% if relatorio %}
+        <table>
+            <thead><tr><th>Vendedor</th><th>Nº de Vendas</th><th>Valor Total Arrecadado</th></tr></thead>
+            <tbody>
+                {% for item in relatorio %}
+                <tr>
+                    <td>{{ item.vendedor_nome }}</td>
+                    <td>{{ item.total_vendas }}</td>
+                    <td>R$ {{ "%.2f"|format(item.valor_arrecadado) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <p>Nenhuma venda encontrada para o período selecionado.</p>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

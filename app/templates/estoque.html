@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Estoque de Veículos{% endblock %}
+
+{% block content %}
+    <style>
+        h1 { color: #343a40; }
+        table { width: 100%; border-collapse: collapse; box-shadow: 0 2px 3px rgba(0,0,0,0.1); background: white; }
+        th, td { border: 1px solid #dee2e6; padding: 12px; text-align: left; }
+        thead { background-color: #e9ecef; }
+        .actions-header { display: flex; gap: 10px; margin-bottom: 1.5em; }
+        .add-link, .report-link { display: inline-block; padding: 10px 15px; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; }
+        .add-link { background-color: #0d6efd; } .report-link { background-color: #198754; }
+        .search-container { margin-bottom: 1.5em; background: white; padding: 1em; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .search-form { display: flex; flex-direction: column; gap: 15px; }
+        .form-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+        .search-form input, .search-form select { padding: 10px; border-radius: 5px; border: 1px solid #ccc; font-size: 14px; }
+        .search-form button { padding: 10px 15px; border-radius: 5px; border: none; background-color: #6c757d; color: white; cursor: pointer; }
+        .clear-filter { padding: 10px 15px; border-radius: 5px; text-decoration: none; background-color: #ffc107; color: black; }
+        .actions a { text-decoration: none; padding: 6px 12px; border-radius: 4px; color: white; font-size: 14px; margin-right: 5px; }
+        .details-link { background-color: #0dcaf0; } .sell-link { background-color: #198754; }
+    </style>
+
+    <h1>Veículos em Estoque</h1>
+
+    <div class="actions-header">
+        <a href="{{ url_for('api.adicionar_veiculo') }}" class="add-link">Adicionar Novo Veículo</a>
+        <a href="{{ url_for('api.relatorio_estoque') }}" class="report-link">Ver Relatório de Estoque</a>
+    </div>
+
+    <div class="search-container">
+        <form method="GET" action="{{ url_for('api.listar_veiculos_html') }}" class="search-form">
+            <div class="form-row">
+                <input type="text" name="busca" placeholder="Marca ou modelo..." value="{{ busca or '' }}">
+                <input type="text" name="categoria" placeholder="Categoria (ex: SUV)" value="{{ categoria or '' }}">
+                <input type="text" name="local_fabricacao" placeholder="Local de Fabricação (ex: Mari)" value="{{ local_fabricacao or '' }}">
+            </div>
+            <div class="form-row">
+                <input type="number" step="0.01" name="preco_min" placeholder="Preço Mín." value="{{ preco_min or '' }}">
+                <input type="number" step="0.01" name="preco_max" placeholder="Preço Máx." value="{{ preco_max or '' }}">
+                
+                <select name="status_estoque">
+                    <option value="">-- Status do Estoque --</option>
+                    <option value="disponivel" {% if status_estoque == 'disponivel' %}selected{% endif %}>Apenas Disponíveis</option>
+                    <option value="vendido" {% if status_estoque == 'vendido' %}selected{% endif %}>Apenas Vendidos (Estoque 0)</option>
+                    <option value="baixo" {% if status_estoque == 'baixo' %}selected{% endif %}>Estoque Baixo (< 5)</option>
+                </select>
+
+                <button type="submit">Filtrar</button>
+                <a href="{{ url_for('api.listar_veiculos_html') }}" class="clear-filter">Limpar Filtros</a>
+            </div>
+        </form>
+    </div>
+    
+    <table>
+        <thead>
+            <tr><th>ID</th><th>Marca</th><th>Modelo</th><th>Ano</th><th>Estoque</th><th>Preço (R$)</th><th>Ações</th></tr>
+        </thead>
+        <tbody>
+            {% for veiculo in veiculos %}
+            <tr>
+                <td>{{ veiculo.id }}</td><td>{{ veiculo.marca }}</td><td>{{ veiculo.modelo }}</td><td>{{ veiculo.ano_fabricacao }}/{{ veiculo.ano_modelo }}</td>
+                <td>{{ veiculo.quantidade_estoque }}</td><td>{{ "%.2f"|format(veiculo.preco_venda) }}</td>
+                <td class="actions">
+                    <a href="{{ url_for('api.detalhes_veiculo', id=veiculo.id) }}" class="details-link">Detalhes</a>
+                    {% if veiculo.quantidade_estoque > 0 %}
+                    <a href="{{ url_for('pedidos.nova_venda_form', id_veiculo=veiculo.id) }}" class="sell-link">Vender</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7" style="text-align: center;">Nenhum veículo encontrado.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

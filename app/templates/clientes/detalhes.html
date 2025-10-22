@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Detalhes do Cliente{% endblock %}
+{% block content %}
+    <style>
+        .container { max-width: 900px; margin: auto; background: white; padding: 2em; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h1, h2 { color: #343a40; border-bottom: 2px solid #e9ecef; padding-bottom: 0.5em; }
+        .detail-grid { display: grid; grid-template-columns: 200px 1fr; gap: 10px 20px; margin-top: 2em; }
+        .detail-grid dt { font-weight: bold; color: #495057; text-align: right; } .detail-grid dd { margin: 0; }
+        .actions { margin-top: 2.5em; border-top: 1px solid #dee2e6; padding-top: 1.5em; }
+        .actions a, .actions button { color: #fff; text-decoration: none; padding: 10px 15px; border-radius: 5px; margin-right: 10px; border: none; font-size: 14px; }
+        .actions .edit { background-color: #ffc107; } .actions .delete { background-color: #dc3545; }
+        table { width: 100%; margin-top: 1em; border-collapse: collapse; }
+        th, td { border: 1px solid #dee2e6; padding: 8px; text-align: left; } thead { background-color: #f8f9fa; }
+    </style>
+    <div class="container">
+        <h1>Detalhes de {{ cliente.nome }}</h1>
+        <dl class="detail-grid">
+            <dt>ID:</dt><dd>{{ cliente.id }}</dd> <dt>E-mail:</dt><dd>{{ cliente.email }}</dd> <dt>Telefone:</dt><dd>{{ cliente.telefone or 'N/A' }}</dd>
+            <dt>Time:</dt><dd>{{ cliente.time_futebol or 'Não informado' }}</dd> <dt>Cidade:</dt><dd>{{ cliente.cidade_origem or 'Não informada' }}</dd>
+            <dt>Assiste One Piece:</dt><dd>{% if cliente.assiste_one_piece %}Sim{% else %}Não{% endif %}</dd>
+        </dl>
+        <div class="actions">
+            <a href="{{ url_for('clientes.alterar_cliente', id=cliente.id) }}" class="edit">Alterar Cadastro</a>
+            <form action="{{ url_for('clientes.remover_cliente', id=cliente.id) }}" method="POST" style="display:inline;">
+                <button type="submit" class="delete" onclick="return confirm('Tem certeza?');">Remover Cliente</button>
+            </form>
+        </div>
+        <h2 style="margin-top: 2em;">Histórico de Pedidos</h2>
+        <table>
+            <thead><tr><th>Pedido ID</th><th>Data</th><th>Veículo</th><th>Subtotal</th><th>Desconto</th><th>Total Pago</th></tr></thead>
+            <tbody>
+                {% for pedido in pedidos %}
+                <tr>
+                    <td>{{ pedido.pedido_id }}</td><td>{{ pedido.data_pedido.strftime('%d/%m/%Y') }}</td>
+                    <td>{{ pedido.marca }} {{ pedido.modelo }}</td><td>R$ {{ "%.2f"|format(pedido.subtotal) }}</td>
+                    <td style="color: #dc3545;">- R$ {{ "%.2f"|format(pedido.desconto_aplicado) }}</td>
+                    <td style="font-weight: bold;">R$ {{ "%.2f"|format(pedido.valor_total) }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" style="text-align: center;">Este cliente ainda não realizou nenhum pedido.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

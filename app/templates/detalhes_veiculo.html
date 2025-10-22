@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Detalhes do Veículo{% endblock %}
+{% block content %}
+    <style>
+        .container { max-width: 800px; margin: auto; background: white; padding: 2em; border-radius: 8px; } h1 { border-bottom: 2px solid #e9ecef; padding-bottom: 0.5em; }
+        .detail-grid { display: grid; grid-template-columns: 200px 1fr; gap: 10px 20px; margin-top: 2em; } .detail-grid dt { font-weight: bold; text-align: right; } .detail-grid dd { margin: 0; }
+        .actions { margin-top: 2.5em; border-top: 1px solid #dee2e6; padding-top: 1.5em; }
+        .actions a, .actions button { color: #fff; text-decoration: none; padding: 10px 15px; border-radius: 5px; margin-right: 10px; border: none; cursor: pointer; }
+        .actions .edit { background-color: #ffc107; } .actions .delete { background-color: #dc3545; }
+    </style>
+    <div class="container">
+        <h1>Detalhes do Veículo</h1>
+        <dl class="detail-grid">
+            <dt>ID:</dt><dd>{{ veiculo.id }}</dd> <dt>Marca:</dt><dd>{{ veiculo.marca }}</dd> <dt>Modelo:</dt><dd>{{ veiculo.modelo }}</dd>
+            <dt>Ano Fabricação/Modelo:</dt><dd>{{ veiculo.ano_fabricacao }}/{{ veiculo.ano_modelo }}</dd> <dt>Chassi:</dt><dd>{{ veiculo.chassi }}</dd>
+            <dt>Cor:</dt><dd>{{ veiculo.cor or 'N/A' }}</dd> <dt>Quilometragem:</dt><dd>{{ veiculo.quilometragem }} km</dd>
+            <dt>Categoria:</dt><dd>{{ veiculo.categoria or 'N/A' }}</dd> <dt>Local de Fabricação:</dt><dd>{{ veiculo.local_fabricacao or 'N/A' }}</dd>
+            <dt>Preço de Venda:</dt><dd>R$ {{ "%.2f"|format(veiculo.preco_venda) }}</dd>
+        </dl>
+        <div class="actions">
+            <a href="{{ url_for('api.alterar_veiculo', id=veiculo.id) }}" class="edit">Alterar</a>
+            <form action="{{ url_for('api.remover_veiculo', id=veiculo.id) }}" method="POST" style="display:inline;">
+                <button type="submit" class="delete" onclick="return confirm('Tem certeza?');">Remover</button>
+            </form>
+        </div>
+    </div>
+{% endblock %}

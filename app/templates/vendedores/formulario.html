@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Formulário de Vendedor{% endblock %}
+{% block content %}
+    <style>
+        .container { max-width: 600px; margin: auto; background: white; padding: 2em; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h1 { color: #343a40; }
+        .error-message { background-color: #f8d7da; color: #721c24; padding: 1em; border: 1px solid #f5c6cb; border-radius: 5px; margin-bottom: 1em; }
+        form p { margin-bottom: 1em; display: flex; flex-direction: column; }
+        form label { font-weight: bold; margin-bottom: 0.5em; }
+        form input[type=text] { padding: 10px; border-radius: 4px; border: 1px solid #ced4da; font-size: 16px; }
+        form button { margin-top: 1em; padding: 12px; background-color: #198754; color: white; border: none; cursor: pointer; border-radius: 4px; font-size: 16px; font-weight: bold; }
+    </style>
+    <div class="container">
+        <h1>{% if vendedor %}Editar Vendedor{% else %}Adicionar Novo Vendedor{% endif %}</h1>
+        {% if erro %}<div class="error-message">{{ erro }}</div>{% endif %}
+        <form method="POST">
+            <p>
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" name="nome" required value="{{ vendedor.nome if vendedor }}">
+            </p>
+            <p>
+                <label for="matricula">Matrícula:</label>
+                <input type="text" id="matricula" name="matricula" required value="{{ vendedor.matricula if vendedor }}">
+            </p>
+            <button type="submit">Salvar</button>
+        </form>
+        <a href="{{ url_for('vendedores.listar_vendedores_html') }}">Voltar para a lista</a>
+    </div>
+{% endblock %}

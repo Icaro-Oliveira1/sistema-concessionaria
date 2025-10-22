@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{% if veiculo %}Editar Veículo{% else %}Adicionar Veículo{% endif %}{% endblock %}
+{% block content %}
+    <style>
+         .container { max-width: 600px; margin: auto; background: white; padding: 2em; border-radius: 8px; } form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-group { display: flex; flex-direction: column; } label { margin-bottom: 0.5em; font-weight: bold; } input { padding: 10px; border: 1px solid #ced4da; border-radius: 4px; }
+        button { grid-column: 1 / -1; margin-top: 1em; padding: 12px; background-color: #198754; color: white; border: none; cursor: pointer; }
+        .error-message { grid-column: 1 / -1; background-color: #f8d7da; color: #721c24; padding: 1em; border: 1px solid #f5c6cb; border-radius: 5px; margin-bottom: 1em; }
+    </style>
+    <div class="container">
+        <h1>{% if veiculo %}Editar Veículo #{{ veiculo.id }}{% else %}Adicionar Novo Veículo{% endif %}</h1>
+        {% if erro %}<div class="error-message">{{ erro }}</div>{% endif %}
+        <form method="POST">
+            <div class="form-group"><label>Chassi:</label><input type="text" name="chassi" required value="{{ veiculo.chassi if veiculo }}"></div>
+            <div class="form-group"><label>Marca:</label><input type="text" name="marca" required value="{{ veiculo.marca if veiculo }}"></div>
+            <div class="form-group"><label>Modelo:</label><input type="text" name="modelo" required value="{{ veiculo.modelo if veiculo }}"></div>
+            <div class="form-group"><label>Ano Fabricação:</label><input type="number" name="ano_fabricacao" required value="{{ veiculo.ano_fabricacao if veiculo }}"></div>
+            <div class="form-group"><label>Ano Modelo:</label><input type="number" name="ano_modelo" required value="{{ veiculo.ano_modelo if veiculo }}"></div>
+            <div class="form-group"><label>Quilometragem:</label><input type="number" name="quilometragem" required value="{{ veiculo.quilometragem if veiculo }}"></div>
+            <div class="form-group"><label>Preço (R$):</label><input type="number" step="0.01" name="preco_venda" required value="{{ veiculo.preco_venda if veiculo }}"></div>
+            <div class="form-group"><label>Cor:</label><input type="text" name="cor" value="{{ veiculo.cor if veiculo }}"></div>
+            <div class="form-group"><label>Categoria:</label><input type="text" name="categoria" value="{{ veiculo.categoria if veiculo }}"></div>
+            <div class="form-group"><label>Local Fabricação:</label><input type="text" name="local_fabricacao" value="{{ veiculo.local_fabricacao if veiculo }}"></div>
+            <button type="submit">Salvar</button>
+        </form>
+    </div>
+{% endblock %}

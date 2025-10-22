@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Clientes Cadastrados{% endblock %}
+
+{% block content %}
+    <style>
+        h1 { color: #343a40; }
+        .actions-header { display: flex; gap: 10px; margin-bottom: 1.5em; }
+        .add-link { display: inline-block; padding: 10px 15px; background-color: #0d6efd; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; }
+        .search-container { margin-bottom: 1.5em; }
+        .search-container input { padding: 10px; width: 300px; border-radius: 5px; border: 1px solid #ccc; font-size: 14px; }
+        .search-container button { padding: 10px 15px; border-radius: 5px; border: none; background-color: #6c757d; color: white; cursor: pointer; font-size: 14px; }
+        table { width: 100%; border-collapse: collapse; box-shadow: 0 2px 3px rgba(0,0,0,0.1); background: white; }
+        th, td { border: 1px solid #dee2e6; padding: 12px; text-align: left; }
+        thead { background-color: #e9ecef; }
+        .actions a { text-decoration: none; padding: 6px 12px; border-radius: 4px; color: white; background-color: #0dcaf0; }
+    </style>
+
+    <h1>Clientes Cadastrados</h1>
+
+    <div class="actions-header">
+        <a href="{{ url_for('clientes.adicionar_cliente') }}" class="add-link">Adicionar Novo Cliente</a>
+    </div>
+
+    <div class="search-container">
+        <form method="GET" action="{{ url_for('clientes.listar_clientes_html') }}">
+            <input type="text" name="busca" placeholder="Buscar por nome ou e-mail..." value="{{ busca or '' }}">
+            <button type="submit">Pesquisar</button>
+        </form>
+    </div>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>E-mail</th>
+                <th>Telefone</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for cliente in clientes %}
+            <tr>
+                <td>{{ cliente.id }}</td>
+                <td>{{ cliente.nome }}</td>
+                <td>{{ cliente.email }}</td>
+                <td>{{ cliente.telefone or 'N/A' }}</td>
+                <td class="actions">
+                    <a href="{{ url_for('clientes.detalhes_cliente', id=cliente.id) }}">Detalhes</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" style="text-align: center;">Nenhum cliente encontrado.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

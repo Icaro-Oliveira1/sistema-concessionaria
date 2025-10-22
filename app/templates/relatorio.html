@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Relatório de Estoque{% endblock %}
+{% block content %}
+    <style>
+        .container { max-width: 800px; margin: auto; background: white; padding: 2em; border-radius: 8px; } .report-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 2em; }
+        .report-item { background-color: #e9ecef; padding: 20px; border-radius: 5px; text-align: center; } .report-item .label { color: #6c757d; } .report-item .value { font-size: 28px; font-weight: bold; color: #0d6efd; margin-top: 5px; }
+    </style>
+    <div class="container">
+        <h1>Relatório de Estoque</h1>
+        <div class="report-grid">
+            <div class="report-item"><div class="label">Total de Veículos</div><div class="value">{{ relatorio.total_veiculos }}</div></div>
+            <div class="report-item"><div class="label">Valor Total do Estoque</div><div class="value">R$ {{ "{:,.2f}".format(relatorio.valor_total_estoque).replace(",", "X").replace(".", ",").replace("X", ".") }}</div></div>
+            <div class="report-item"><div class="label">Preço Médio</div><div class="value">R$ {{ "{:,.2f}".format(relatorio.preco_medio).replace(",", "X").replace(".", ",").replace("X", ".") }}</div></div>
+            <div class="report-item"><div class="label">Média de KM</div><div class="value">{{ "%.0f"|format(relatorio.media_km) }} km</div></div>
+            <div class="report-item"><div class="label">Veículo Mais Caro</div><div class="value">R$ {{ "{:,.2f}".format(relatorio.veiculo_mais_caro).replace(",", "X").replace(".", ",").replace("X", ".") }}</div></div>
+            <div class="report-item"><div class="label">Veículo Mais Barato</div><div class="value">R$ {{ "{:,.2f}".format(relatorio.veiculo_mais_barato).replace(",", "X").replace(".", ",").replace("X", ".") }}</div></div>
+        </div>
+    </div>
+{% endblock %}

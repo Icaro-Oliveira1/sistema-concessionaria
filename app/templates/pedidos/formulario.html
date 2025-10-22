@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Registrar Nova Venda{% endblock %}
+{% block content %}
+    <style>
+        .container { max-width: 900px; margin: auto; background: white; padding: 2em; border-radius: 8px; }
+        h1 { color: #343a40; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-group { display: flex; flex-direction: column; }
+        label { font-weight: bold; margin-bottom: 0.5em; }
+        select, input { padding: 10px; border-radius: 4px; border: 1px solid #ced4da; }
+        .full-width { grid-column: 1 / -1; }
+        .vehicle-selection { border: 1px solid #ccc; padding: 1em; margin-top: 1em; border-radius: 5px; background-color: #f8f9fa; }
+        .vehicle-details { font-size: 1.1em; }
+        .price-details { text-align: right; font-size: 1.2em; margin-top: 1em; }
+        .error-message { color: #dc3545; background-color: #f8d7da; padding: 1em; border-radius: 5px; }
+        button { margin-top: 1.5em; padding: 12px; font-size: 16px; font-weight: bold; color: white; background-color: #198754; border: none; cursor: pointer; border-radius: 5px; }
+    </style>
+
+    <div class="container">
+        <h1>Registrar Nova Venda</h1>
+
+        {% if erro_veiculo %}
+            <div class="error-message">{{ erro_veiculo }}</div>
+            <br>
+            <a href="{{ url_for('api.listar_veiculos_html') }}">Voltar para a seleção de veículos</a>
+        {% else %}
+        <form method="POST" action="{{ url_for('pedidos.processar_nova_venda') }}">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="id_cliente">Cliente:</label>
+                    <select id="id_cliente" name="id_cliente" required>
+                        <option value="">-- Selecione um Cliente --</option>
+                        {% for cliente in clientes %}<option value="{{ cliente.id }}">{{ cliente.nome }}</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="id_vendedor">Vendedor:</label>
+                    <select id="id_vendedor" name="id_vendedor" required>
+                        <option value="">-- Selecione um Vendedor --</option>
+                        {% for vendedor in vendedores %}<option value="{{ vendedor.id }}">{{ vendedor.nome }}</option>{% endfor %}
+                    </select>
+                </div>
+                
+                <div class="form-group full-width vehicle-selection">
+                    <h4>Veículo Selecionado</h4>
+                    {% if veiculo %}
+                        <div class="vehicle-details">
+                            <strong>{{ veiculo.marca }} {{ veiculo.modelo }}</strong> ({{ veiculo.ano_modelo }})<br>
+                            Cor: {{ veiculo.cor }} | Chassi: {{ veiculo.chassi }}
+                        </div>
+                        <div class="price-details">
+                            Valor: <strong>R$ {{ "%.2f"|format(veiculo.preco_venda) }}</strong>
+                        </div>
+                        <input type="hidden" name="id_veiculo" value="{{ veiculo.id }}">
+                    {% else %}
+                        <p><i>Nenhum veículo selecionado. Por favor, volte ao estoque e clique em "Vender".</i></p>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="forma_pagamento">Forma de Pagamento:</label>
+                    <select id="forma_pagamento" name="forma_pagamento" required>
+                        <option value="Cartão de Crédito">Cartão de Crédito</option>
+                        <option value="Boleto">Boleto</option>
+                        <option value="PIX">PIX</option>
+                        <option value="Berries">Berries</option>
+                    </select>
+                </div>
+            </div>
+
+            {% if veiculo %}
+                <button type="submit">Finalizar Venda</button>
+            {% endif %}
+        </form>
+        {% endif %}
+    </div>
+{% endblock %}

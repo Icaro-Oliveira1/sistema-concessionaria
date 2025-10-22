@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{% if cliente %}Editar Cliente{% else %}Adicionar Cliente{% endif %}{% endblock %}
+{% block content %}
+    <style>
+        .container { max-width: 600px; margin: auto; background: white; padding: 2em; border-radius: 8px; }
+        .error-message { background-color: #f8d7da; color: #721c24; padding: 1em; border: 1px solid #f5c6cb; border-radius: 5px; margin-bottom: 1em; }
+        form p { margin-bottom: 1em; display: flex; flex-direction: column; }
+        form label { font-weight: bold; margin-bottom: 0.5em; }
+        form input[type=text], form input[type=email] { padding: 8px; width: 95%; }
+        .checkbox-label { flex-direction: row; align-items: center; }
+        .checkbox-label input { margin-right: 10px; }
+    </style>
+    <div class="container">
+        <h1>{% if cliente %}Editar Cliente #{{ cliente.id }}{% else %}Adicionar Novo Cliente{% endif %}</h1>
+        {% if erro %}<div class="error-message">{{ erro }}</div>{% endif %}
+
+        <form method="POST">
+            <p>
+                <label for="nome">Nome Completo:</label>
+                <input type="text" id="nome" name="nome" required value="{{ cliente.nome if cliente }}">
+            </p>
+            <p>
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" name="email" required value="{{ cliente.email if cliente }}">
+            </p>
+            <p>
+                <label for="telefone">Telefone:</label>
+                <input type="text" id="telefone" name="telefone" value="{{ cliente.telefone if cliente }}">
+            </p>
+            <hr>
+            <h4>Informações para Desconto</h4>
+            <p>
+                <label for="time_futebol">Time de Futebol (Ex: Flamengo):</label>
+                <input type="text" id="time_futebol" name="time_futebol" value="{{ cliente.time_futebol if cliente }}">
+            </p>
+            <p>
+                <label for="cidade_origem">Cidade de Origem (Ex: Sousa):</label>
+                <input type="text" id="cidade_origem" name="cidade_origem" value="{{ cliente.cidade_origem if cliente }}">
+            </p>
+            <p class="checkbox-label">
+                <input type="checkbox" id="assiste_one_piece" name="assiste_one_piece" {% if cliente and cliente.assiste_one_piece %}checked{% endif %}>
+                <label for="assiste_one_piece">Assiste One Piece?</label>
+            </p>
+
+            <button type="submit">Salvar</button>
+        </form>
+    </div>
+{% endblock %}
